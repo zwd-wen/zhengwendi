@@ -1,0 +1,730 @@
+/*
+ * 姓名：郑雯迪 | 学号：24001010525 |
+ * 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 说明：AI 聊天页样式。消息通过 Supabase Edge Function 调用 LLM，
+ *      页面只负责交互与历史消息读取。
+ */
+
+.zheng-chat-body {
+  overflow: hidden;
+}
+
+.zheng-chat-shell {
+  display: flex;
+  gap: 18px;
+  width: min(1220px, 100% - 32px);
+  height: calc(100vh - 112px);
+  margin: 0 auto;
+  padding: 96px 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== 侧栏 ==================== */
+
+.zheng-chat-side {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 252px;
+  min-height: 0;
+  padding: 20px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--zheng-line);
+  background:
+    radial-gradient(360px 220px at 50% -10%, rgba(164, 201, 143, 0.14), transparent 70%),
+    rgba(11, 24, 17, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.zheng-chat-side__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--zheng-line);
+}
+
+.zheng-chat-side__seal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-family: var(--zheng-font-serif);
+  font-size: 1.15rem;
+  color: #0b1c13;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.zheng-chat-side__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.zheng-chat-side__name strong {
+  font-family: var(--zheng-font-serif);
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+}
+
+.zheng-chat-side__name small {
+  font-size: 0.66rem;
+  color: var(--zheng-ink-dim);
+  letter-spacing: 0.08em;
+}
+
+.zheng-chat-new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 42px;
+  margin-top: 16px;
+  border-radius: 11px;
+  border: 1px solid rgba(164, 201, 143, 0.4);
+  background: rgba(164, 201, 143, 0.1);
+  color: var(--zheng-accent-strong);
+  font-family: inherit;
+  font-size: 0.81rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zheng-chat-new:hover {
+  background: rgba(164, 201, 143, 0.2);
+  transform: translateY(-1px);
+}
+
+.zheng-chat-side__label {
+  margin: 22px 0 10px;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: rgba(152, 168, 154, 0.7);
+}
+
+.zheng-chat-side__tips {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.zheng-chat-tip {
+  display: flex;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.73rem;
+  line-height: 1.6;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-chat-tip span {
+  flex: 0 0 auto;
+  color: var(--zheng-accent);
+}
+
+.zheng-chat-side__spacer {
+  flex: 1;
+}
+
+.zheng-chat-side__foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--zheng-line);
+  font-size: 0.66rem;
+  line-height: 1.8;
+  color: rgba(152, 168, 154, 0.66);
+  word-break: break-all;
+}
+
+.zheng-chat-side__foot b {
+  color: var(--zheng-accent-strong);
+  font-weight: 500;
+}
+
+/* ==================== 聊天面板 ==================== */
+
+.zheng-chat-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 18px;
+  border: 1px solid var(--zheng-line);
+  background:
+    radial-gradient(720px 320px at 88% -12%, rgba(164, 201, 143, 0.1), transparent 68%),
+    rgba(9, 20, 14, 0.88);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+.zheng-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--zheng-line);
+  background: rgba(9, 20, 14, 0.6);
+}
+
+.zheng-chat-head__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: var(--zheng-font-serif);
+  font-size: 1rem;
+  color: #0b1c13;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+}
+
+.zheng-chat-head__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.zheng-chat-head__info strong {
+  font-family: var(--zheng-font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+}
+
+.zheng-chat-head__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-chat-head__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7fc79b;
+  box-shadow: 0 0 0 3px rgba(127, 199, 155, 0.14);
+  animation: zhengChatPulse 2.4s infinite;
+}
+
+.zheng-chat-head__actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.zheng-chat-iconbtn {
+  display: none;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--zheng-line);
+  background: transparent;
+  color: var(--zheng-ink-dim);
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zheng-chat-iconbtn:hover {
+  color: var(--zheng-accent-strong);
+  border-color: rgba(164, 201, 143, 0.4);
+}
+
+/* ==================== 消息区 ==================== */
+
+.zheng-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px clamp(16px, 3vw, 30px) 10px;
+  scroll-behavior: smooth;
+}
+
+.zheng-chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.zheng-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(164, 201, 143, 0.22);
+  border-radius: 99px;
+}
+
+.zheng-chat-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(18px, 5vh, 48px) 10px 30px;
+}
+
+.zheng-chat-welcome__seal {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  font-family: var(--zheng-font-serif);
+  font-size: 1.8rem;
+  color: #0b1c13;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.zheng-chat-welcome__title {
+  font-family: var(--zheng-font-serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.zheng-chat-welcome__desc {
+  max-width: 440px;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--zheng-ink-dim);
+  margin-bottom: 24px;
+}
+
+.zheng-chat-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: min(620px, 100%);
+}
+
+.zheng-chat-suggestion {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(164, 201, 143, 0.18);
+  background: rgba(164, 201, 143, 0.05);
+  color: var(--zheng-ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zheng-chat-suggestion:hover {
+  border-color: rgba(164, 201, 143, 0.45);
+  background: rgba(164, 201, 143, 0.12);
+  transform: translateY(-2px);
+}
+
+/* 消息行 */
+.zheng-chat-row {
+  display: flex;
+  gap: 11px;
+  margin-bottom: 20px;
+  animation: zhengChatRise 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zheng-chat-row--user {
+  flex-direction: row-reverse;
+}
+
+.zheng-chat-row__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-family: var(--zheng-font-serif);
+  font-size: 0.85rem;
+  color: #0b1c13;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+  margin-top: 2px;
+}
+
+.zheng-chat-row--user .zheng-chat-row__avatar {
+  color: var(--zheng-ink);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--zheng-line);
+  font-family: inherit;
+  font-size: 0.7rem;
+}
+
+.zheng-chat-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(78%, 720px);
+  min-width: 0;
+}
+
+.zheng-chat-row--user .zheng-chat-row__main {
+  align-items: flex-end;
+}
+
+.zheng-chat-bubble {
+  padding: 12px 16px;
+  border-radius: 4px 14px 14px 14px;
+  border: 1px solid var(--zheng-line);
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: #d6e2d7;
+  word-break: break-word;
+}
+
+.zheng-chat-bubble p {
+  margin: 0 0 8px;
+}
+
+.zheng-chat-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.zheng-chat-row--user .zheng-chat-bubble {
+  border-radius: 14px 4px 14px 14px;
+  border-color: rgba(164, 201, 143, 0.28);
+  background: linear-gradient(135deg, rgba(164, 201, 143, 0.18), rgba(127, 179, 163, 0.12));
+  color: #e6efe6;
+}
+
+.zheng-chat-bubble pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.32);
+  overflow-x: auto;
+}
+
+.zheng-chat-bubble code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.zheng-chat-bubble :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #b9dcc6;
+}
+
+.zheng-chat-bubble ul,
+.zheng-chat-bubble ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.zheng-chat-bubble li {
+  margin: 3px 0;
+}
+
+.zheng-chat-bubble--error {
+  border-color: rgba(232, 132, 132, 0.42);
+  background: rgba(232, 132, 132, 0.08);
+  color: #f0c3c3;
+}
+
+.zheng-chat-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+  font-size: 0.65rem;
+  color: rgba(152, 168, 154, 0.6);
+}
+
+.zheng-chat-copy {
+  border: none;
+  background: transparent;
+  color: rgba(152, 168, 154, 0.66);
+  font-size: 0.65rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.zheng-chat-copy:hover {
+  color: var(--zheng-accent-strong);
+}
+
+/* 输入中动画 */
+.zheng-chat-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+}
+
+.zheng-chat-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zheng-accent);
+  opacity: 0.5;
+  animation: zhengChatBlink 1.2s infinite;
+}
+
+.zheng-chat-typing i:nth-child(2) { animation-delay: 0.18s; }
+.zheng-chat-typing i:nth-child(3) { animation-delay: 0.36s; }
+
+/* ==================== 输入区 ==================== */
+
+.zheng-chat-composer {
+  padding: 12px clamp(16px, 3vw, 26px) 16px;
+  border-top: 1px solid var(--zheng-line);
+  background: rgba(9, 20, 14, 0.72);
+}
+
+.zheng-chat-inputwrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--zheng-line);
+  background: rgba(255, 255, 255, 0.035);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zheng-chat-inputwrap.is-focus {
+  border-color: rgba(164, 201, 143, 0.55);
+  box-shadow: 0 0 0 3px rgba(164, 201, 143, 0.1);
+}
+
+.zheng-chat-input {
+  flex: 1;
+  min-height: 26px;
+  max-height: 150px;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+  color: var(--zheng-ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  resize: none;
+  outline: none;
+}
+
+.zheng-chat-input::placeholder {
+  color: rgba(152, 168, 154, 0.5);
+}
+
+.zheng-chat-mic {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--zheng-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--zheng-ink-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zheng-chat-mic svg {
+  width: 17px;
+  height: 17px;
+}
+
+.zheng-chat-mic:hover {
+  color: var(--zheng-accent-strong);
+  border-color: rgba(164, 201, 143, 0.45);
+}
+
+.zheng-chat-mic.is-recording {
+  color: #ffd9d9;
+  border-color: rgba(232, 110, 110, 0.65);
+  background: rgba(232, 110, 110, 0.2);
+  animation: zhengChatMicPulse 1.4s infinite;
+}
+
+.zheng-chat-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f0b7b7;
+  white-space: nowrap;
+}
+
+.zheng-chat-recording i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e88484;
+  animation: zhengChatPulse 1.2s infinite;
+}
+
+.zheng-chat-recording b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.zheng-chat-send {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+  color: #0b1c13;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zheng-chat-send svg {
+  width: 17px;
+  height: 17px;
+}
+
+.zheng-chat-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zheng-chat-send:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(164, 201, 143, 0.24);
+}
+
+.zheng-chat-composer__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px 0;
+  font-size: 0.65rem;
+  color: rgba(152, 168, 154, 0.6);
+}
+
+.zheng-chat-count.is-warn {
+  color: #e8a9a9;
+}
+
+/* ==================== 提示 ==================== */
+
+.zheng-chat-toast-layer {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: min(90vw, 460px);
+  pointer-events: none;
+}
+
+.zheng-chat-toast {
+  padding: 11px 17px;
+  border-radius: 10px;
+  border: 1px solid var(--zheng-line);
+  background: rgba(10, 22, 16, 0.97);
+  color: var(--zheng-ink);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  animation: zhengChatToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zheng-chat-toast--error {
+  border-color: rgba(232, 132, 132, 0.45);
+  color: #f3c0c0;
+}
+
+.zheng-chat-toast--success {
+  border-color: rgba(164, 201, 143, 0.45);
+  color: var(--zheng-accent-strong);
+}
+
+/* ==================== 动画 ==================== */
+
+@keyframes zhengChatPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes zhengChatRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zhengChatBlink {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+@keyframes zhengChatToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zhengChatMicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 110, 110, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(232, 110, 110, 0); }
+}
+
+/* ==================== 响应式 ==================== */
+
+@media (max-width: 900px) {
+  .zheng-chat-shell {
+    width: calc(100% - 20px);
+    padding-top: 92px;
+    height: calc(100vh - 104px);
+  }
+
+  .zheng-chat-side {
+    display: none;
+  }
+
+  .zheng-chat-iconbtn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .zheng-chat-row__main {
+    max-width: 86%;
+  }
+}
+
+@media (max-width: 560px) {
+  .zheng-chat-suggestions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng-chat-welcome {
+    padding-top: 26px;
+  }
+
+  .zheng-chat-composer__foot span:first-child {
+    display: none;
+  }
+}

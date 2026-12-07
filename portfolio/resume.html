@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    姓名：郑雯迪 | 学号：24001010525 |
+    时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="郑雯迪 24001010525" />
+  <meta name="description" content="郑雯迪 · 前端开发工程师（实习）个人简历 —— 郑雯迪 24001010525" />
+  <title>郑雯迪 · 个人简历 | 前端开发 / AI 应用</title>
+  <link rel="stylesheet" href="css/zheng_base.css" />
+  <link rel="stylesheet" href="css/zheng_resume.css" />
+</head>
+<body class="zheng-resume-body">
+  <canvas class="zheng-resume-canvas" id="zheng-resume-canvas" aria-hidden="true"></canvas>
+
+  <header class="zheng-resume-nav">
+    <a class="zheng-resume-nav__brand" href="index.html">
+      <span class="zheng-resume-nav__seal">茶</span>
+      <span>茶韵千年</span>
+    </a>
+    <div class="zheng-resume-nav__actions">
+      <a class="zheng-resume-nav__link" href="index.html">返回首页</a>
+      <button type="button" class="zheng-resume-nav__print" id="zheng-resume-print">打印 / 导出 PDF</button>
+    </div>
+  </header>
+
+  <main class="zheng-resume">
+    <!-- 首屏 -->
+    <section class="zheng-resume-hero" id="top">
+      <div class="zheng-resume-hero__main" data-reveal>
+        <p class="zheng-resume-eyebrow">RESUME · 2026 届</p>
+        <h1 class="zheng-resume-name">郑<span>雯迪</span></h1>
+        <p class="zheng-resume-role">前端开发工程师（实习）<i></i>AI 应用开发（初级）</p>
+        <p class="zheng-resume-intro">
+          计算机科学与技术本科在读，能够独立完成从页面、接口到部署的完整实践。
+          熟悉原生 HTML / CSS / JavaScript 与 Node.js，习惯借助 AI 工具提效，并对生成代码逐行理解与复核。
+        </p>
+
+        <div class="zheng-resume-contacts">
+          <span class="zheng-resume-contact"><b>电话</b>138-0000-0000</span>
+          <span class="zheng-resume-contact"><b>邮箱</b>3380190168@qq.com</span>
+          <span class="zheng-resume-contact"><b>GitHub</b>github.com/zwd-wen/zhengwendi</span>
+          <span class="zheng-resume-contact"><b>现居</b>辽宁 · 大连</span>
+        </div>
+
+        <div class="zheng-resume-hero__tags">
+          <span>可实习 5 天/周</span>
+          <span>连续 6 个月</span>
+          <span>2026 届</span>
+        </div>
+
+        <div class="zheng-resume-hero__actions">
+          <a class="zheng-resume-btn zheng-resume-btn--primary" href="#projects">查看项目经历</a>
+          <a class="zheng-resume-btn" href="#education">教育背景</a>
+        </div>
+      </div>
+
+      <aside class="zheng-resume-profile" data-reveal>
+        <div class="zheng-resume-profile__top">
+          <span class="zheng-resume-profile__avatar">郑</span>
+          <div>
+            <strong>郑雯迪</strong>
+            <small>计算机科学与技术 · 本科</small>
+          </div>
+          <span class="zheng-resume-profile__badge">求职中</span>
+        </div>
+
+        <dl class="zheng-resume-facts">
+          <div><dt>院校</dt><dd>大连东软信息学院</dd></div>
+          <div><dt>GPA</dt><dd>3.5 / 4.0 <em>专业前 20%</em></dd></div>
+          <div><dt>英语</dt><dd>CET-4</dd></div>
+          <div><dt>方向</dt><dd>前端开发 / AI 应用</dd></div>
+        </dl>
+
+        <div class="zheng-resume-profile__stats">
+          <div><b>9</b><span>前端页面</span></div>
+          <div><b>8</b><span>RESTful 接口</span></div>
+          <div><b>3</b><span>公开仓库</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="zheng-resume-layout">
+      <!-- 目录 -->
+      <aside class="zheng-resume-side">
+        <nav class="zheng-resume-toc" aria-label="简历目录">
+          <p class="zheng-resume-toc__title">目录</p>
+          <a href="#overview" class="is-active">个人概述</a>
+          <a href="#education">教育背景</a>
+          <a href="#skills">专业技能</a>
+          <a href="#ai">AI 工具使用</a>
+          <a href="#projects">项目经历</a>
+          <a href="#practice">实践与荣誉</a>
+          <a href="#summary">自我评价</a>
+        </nav>
+        <div class="zheng-resume-sidecard">
+          <span class="zheng-resume-sidecard__label">求职状态</span>
+          <strong>寻找前端实习</strong>
+          <p>可实习 5 天/周，连续 6 个月，接受大连 / 远程。</p>
+          <a href="mailto:3380190168@qq.com">投递简历 →</a>
+        </div>
+      </aside>
+
+      <!-- 正文 -->
+      <div class="zheng-resume-content">
+        <!-- 概述 -->
+        <section class="zheng-resume-section" id="overview" data-reveal>
+          <header class="zheng-resume-section__head">
+            <span class="zheng-resume-section__index">01</span>
+            <h2>个人概述</h2>
+          </header>
+          <div class="zheng-resume-overview">
+            <article>
+              <b>Web 前端</b>
+              <p>掌握 HTML5、CSS3 与原生 JavaScript，在课程项目中完成 9 个页面与 1 个后台管理界面，能使用语义化标签、Flex 布局、媒体查询与基础 Canvas 绘制。</p>
+            </article>
+            <article>
+              <b>后端与部署</b>
+              <p>使用 Node.js、Express、SQLite 与 Supabase 完成 8 个 RESTful 接口与 JWT 鉴权；项目已部署到公网，可按 README 在本地运行。</p>
+            </article>
+            <article>
+              <b>AI 工具使用</b>
+              <p>在开发中使用 Trae、CodeBuddy、Codex 等工具辅助需求梳理、代码补全与重构，并通过规则文件、提示词记录与人工复核控制生成结果。</p>
+            </article>
+            <article>
+              <b>开发习惯</b>
+              <p>使用 Git 按功能提交并保持提交信息规范，同时整理接口文档、数据库文档与提示词记录，便于回溯实现过程。</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 教育 -->
+        <section class="zheng-resume-section" id="education" data-reveal>
+          <header class="zheng-resume-section__head">
+            <span class="zheng-resume-section__index">02</span>
+            <h2>教育背景</h2>
+          </header>
+          <div class="zheng-resume-edu">
+            <div class="zheng-resume-edu__head">
+              <div>
+                <h3>大连东软信息学院</h3>
+                <p>计算机科学与技术 · 本科</p>
+              </div>
+              <span class="zheng-resume-edu__time">2022.09 – 2026.06</span>
+            </div>
+            <div class="zheng-resume-edu__meta">
+              <span>GPA 3.5 / 4.0</span>
+              <span>专业前 20%</span>
+              <span>CET-4</span>
+            </div>
+            <p class="zheng-resume-label">核心课程</p>
+            <div class="zheng-resume-chips">
+              <span>数据结构与算法</span>
+              <span>计算机网络</span>
+              <span>数据库原理</span>
+              <span>Java / Python 程序设计</span>
+              <span>Web 前端开发</span>
+              <span>高级网页设计</span>
+              <span>OpenHarmony 应用开发</span>
+            </div>
+            <p class="zheng-resume-label">荣誉</p>
+            <ul class="zheng-resume-plainlist">
+              <li>校级二等奖学金（2023—2024）</li>
+              <li>校级三等奖学金（2024—2025）</li>
+              <li>优秀学生干部</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 技能 -->
+        <section class="zheng-resume-section" id="skills" data-reveal>
+          <header class="zheng-resume-section__head">
+            <span class="zheng-resume-section__index">03</span>
+            <h2>专业技能</h2>
+          </header>
+          <div class="zheng-resume-skillgroups">
+            <article class="zheng-resume-skillgroup">
+              <div class="zheng-resume-skillgroup__title">
+                <h3>前端</h3><span class="is-strong">熟悉</span>
+              </div>
+              <div class="zheng-resume-chips">
+                <span>HTML5 语义化</span><span>CSS3 / Flex / Grid</span><span>媒体查询</span>
+                <span>原生 JavaScript</span><span>ES6+ / 异步</span><span>TypeScript 基础</span>
+                <span>Canvas</span><span>Swiper</span><span>ECharts</span><span>iconfont</span><span>animate.css</span>
+              </div>
+            </article>
+            <article class="zheng-resume-skillgroup">
+              <div class="zheng-resume-skillgroup__title">
+                <h3>后端与数据</h3><span>了解</span>
+              </div>
+              <div class="zheng-resume-chips">
+                <span>Node.js + Express</span><span>RESTful 接口设计</span><span>JWT 鉴权</span>
+                <span>MySQL / SQLite</span><span>Supabase（BaaS）</span><span>fetch / AJAX</span><span>bcrypt 加密</span>
+              </div>
+            </article>
+            <article class="zheng-resume-skillgroup">
+              <div class="zheng-resume-skillgroup__title">
+                <h3>AI 工具</h3><span class="is-strong">熟悉</span>
+              </div>
+              <div class="zheng-resume-chips">
+                <span>Trae</span><span>CodeBuddy</span><span>Codex</span><span>OpenCode</span>
+                <span>WorkBuddy</span><span>豆包</span><span>MCP 工具调用</span>
+                <span>Prompt 工程</span><span>AGENTS.md 规则</span><span>AI 代码复核</span>
+              </div>
+            </article>
+            <article class="zheng-resume-skillgroup">
+              <div class="zheng-resume-skillgroup__title">
+                <h3>工程与部署</h3><span>了解</span>
+              </div>
+              <div class="zheng-resume-chips">
+                <span>Git / GitHub / Gitee</span><span>Conventional Commits</span><span>ESLint</span>
+                <span>Vite</span><span>Nginx</span><span>Linux 常用命令</span>
+                <span>Vercel / 云服务器</span><span>Lighthouse 调优</span>
+              </div>
+            </article>
+          </div>
+          <p class="zheng-resume-skillnote">
+            <b>其他了解：</b>Vue3、React、UniApp 微信小程序、LangChain、FAISS 向量检索、OpenHarmony（ArkTS）、Android（Java）
+          </p>
+        </section>
+
+        <!-- AI 工具 -->
+        <section class="zheng-resume-section" id="ai" data-reveal>
+          <header class="zheng-resume-section__head">
+            <span class="zheng-resume-section__index">04</span>
+            <h2>AI 工具使用</h2>
+          </header>
+
+          <div class="zheng-resume-flow" aria-label="AI 工具使用流程">
+            <span>需求梳理</span><i>→</i>
+            <span>工具辅助实现</span><i>→</i>
+            <span>人工确认</span><i>→</i>
+            <span>分文件调整</span><i>→</i>
+            <span>自测复核</span><i>→</i>
+            <span>记录提交</span>
+          </div>
+
+          <ul class="zheng-resume-aipoints">
+            <li><b>工具使用</b>按任务类型选择工具：Trae 用于多文件需求拆解与页面调整，CodeBuddy 用于单文件补全与简单测试，Codex / OpenCode 用于终端批量修改，豆包用于资料整理与文档初稿。</li>
+            <li><b>规则约束</b>在项目根目录维护 AGENTS.md，约定命名前缀、目录分层、统一 JSON 响应与注释头，使生成代码符合同一套规范。</li>
+            <li><b>过程记录</b>提示词与模型名称按时间顺序追加记录并保留历史版本，与 Git 提交对应，便于说明代码来源。</li>
+            <li><b>代码复核</b>对 AI 生成的代码先理解再合并，重点检查鉴权、SQL 拼接与异常分支，并用 ESLint 与自测用例验证。</li>
+          </ul>
+        </section>
+
+        <!-- 项目 -->
+        <section class="zheng-resume-section" id="projects" data-reveal>
+          <header class="zheng-resume-section__head">
+            <span class="zheng-resume-section__index">05</span>
+            <h2>项目经历</h2>
+          </header>
+
+          <article class="zheng-resume-project">
+            <div class="zheng-resume-project__head">
+              <div>
+                <h3>校园二手交易平台</h3>
+                <p>独立完成 · 高级网页设计课程作业</p>
+              </div>
+              <span class="zheng-resume-project__time">2025.09 – 2025.11</span>
+            </div>
+            <div class="zheng-resume-chips zheng-resume-chips--tech">
+              <span>HTML5</span><span>CSS3</span><span>原生 JavaScript</span><span>Node.js / Express</span>
+              <span>SQLite</span><span>ECharts</span><span>iconfont</span>
+            </div>
+            <ul class="zheng-resume-points">
+              <li>完成 9 个前端页面（首页、列表、详情、登录、注册、我的、发布、消息、关于），详情页按 URL 参数请求对应数据；使用 Flex 与媒体查询完成移动端适配。</li>
+              <li>后端实现列表、详情、搜索、发布、收藏、登录、注册、上传 8 个接口，统一 JSON 响应结构；JWT 中间件拦截未登录的写操作，密码经 bcrypt 加密后入库。</li>
+              <li>实现轮播、tab 切换、滚动加载、搜索过滤、表单校验、图片预览与本地存储等交互，并加入过渡动画、关键帧动画与 Canvas 绘制。</li>
+              <li>后台包含商品、用户、分类 3 个实体的增删改查与搜索分页，仪表盘使用 ECharts 展示近 30 天发布趋势；前端部署到 Vercel，数据使用 Supabase，Git 提交按 feat / fix 分类。</li>
+            </ul>
+          </article>
+
+          <article class="zheng-resume-project">
+            <div class="zheng-resume-project__head">
+              <div>
+                <h3>课程知识库智能问答</h3>
+                <p>3 人小组 · 参与检索链路与前端</p>
+              </div>
+              <span class="zheng-resume-project__time">2025.03 – 2025.06</span>
+            </div>
+            <div class="zheng-resume-chips zheng-resume-chips--tech">
+              <span>Python</span><span>LangChain</span><span>FAISS</span><span>DeepSeek API</span><span>Vue3</span><span>SSE</span>
+            </div>
+            <ul class="zheng-resume-points">
+              <li>将 200+ 份课程资料（PPT、实验指导书、FAQ）解析切片后写入向量库，完成从检索、拼接上下文到模型生成的基本流程。</li>
+              <li>采用向量检索与 BM25 关键词混合召回，并用父子块保留上下文；小组抽检 50 条问题，答案可用率由 62% 提升至 84%。</li>
+              <li>前端使用 Vue3 + SSE 实现流式输出与引用来源展示，点击引用可定位原文段落；提示词要求标注出处，无法回答时明确拒答。</li>
+            </ul>
+          </article>
+
+          <article class="zheng-resume-project">
+            <div class="zheng-resume-project__head">
+              <div>
+                <h3>智慧校园数据大屏</h3>
+                <p>3 人团队 · 前端开发</p>
+              </div>
+              <span class="zheng-resume-project__time">2024.09 – 2024.12</span>
+            </div>
+            <div class="zheng-resume-chips zheng-resume-chips--tech">
+              <span>原生 JavaScript</span><span>ECharts</span><span>WebSocket</span><span>Node.js</span><span>MySQL</span>
+            </div>
+            <ul class="zheng-resume-points">
+              <li>展示人流、能耗、设备在线率等指标，使用 WebSocket 增量推送并在前端节流合并渲染，1 秒刷新下保持流畅。</li>
+              <li>封装 8 个可复用的图表与卡片组件，后续页面直接复用，减少重复开发。</li>
+              <li>按需加载与图片压缩，首屏资源由 2.1MB 降至 720KB，Lighthouse 性能评分由 68 提升至 92。</li>
+            </ul>
+          </article>
+
+          <p class="zheng-resume-other">
+            <b>其他项目：</b>京东商城 Web + 微信小程序双端复刻（Vue3 + UniApp），复用部分业务逻辑；OpenHarmony 智能备忘录（ArkTS + Canvas）作为课程设计完成。
+          </p>
+        </section>
+
+        <!-- 实践 -->
+        <section class="zheng-resume-section" id="practice" data-reveal>
+          <header class="zheng-resume-section__head">
+            <span class="zheng-resume-section__index">06</span>
+            <h2>实践经历与荣誉</h2>
+          </header>
+          <div class="zheng-resume-practice">
+            <article>
+              <span class="zheng-resume-practice__tag">组织</span>
+              <h3>SOVO 大学生创业中心 · 技术组</h3>
+              <p>参与组织 3 场 AI 编程工具分享（Trae / CodeBuddy、AGENTS.md 规则与提示词记录），累计约 100 人次。</p>
+            </article>
+            <article>
+              <span class="zheng-resume-practice__tag">服务</span>
+              <h3>班级学习委员</h3>
+              <p>组织每周代码互评，整理命名与注释规范文档，协助同学完成课程作业。</p>
+            </article>
+            <article>
+              <span class="zheng-resume-practice__tag">竞赛</span>
+              <h3>蓝桥杯 · “互联网+”</h3>
+              <p>蓝桥杯 Java 程序设计省赛二等奖（2024）；“互联网+”创新创业大赛校级三等奖（2025）。</p>
+            </article>
+            <article>
+              <span class="zheng-resume-practice__tag">输出</span>
+              <h3>技术写作与开源</h3>
+              <p>整理并公开 3 个仓库（课程项目模板、iconfont 图标方案、AI 工具配置示例），累计技术笔记 12 篇。</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 自我评价 -->
+        <section class="zheng-resume-section" id="summary" data-reveal>
+          <header class="zheng-resume-section__head">
+            <span class="zheng-resume-section__index">07</span>
+            <h2>自我评价</h2>
+          </header>
+          <blockquote class="zheng-resume-quote">
+            计算机科学与技术专业本科在读，具备原生前端开发与基础后端能力，在课程项目中完成了从页面、接口到部署的完整实践。
+            习惯借助 AI 工具提高效率，并对生成代码进行理解和复核；目前仍在学习工程化与性能优化相关内容。
+          </blockquote>
+
+          <div class="zheng-resume-links">
+            <a href="https://github.com/zwd-wen/zhengwendi" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <b>github.com/zwd-wen/zhengwendi</b>
+            </a>
+            <a href="#projects">
+              <span>项目作品</span>
+              <b>校园二手交易平台 →</b>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="zheng-resume-footer">
+      <span>郑雯迪 · 前端开发 / AI 应用</span>
+      <span>2026 届 · 大连东软信息学院</span>
+    </footer>
+  </main>
+
+  <script src="js/zheng_resume.js"></script>
+</body>
+</html>

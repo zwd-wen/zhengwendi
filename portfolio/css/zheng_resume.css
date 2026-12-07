@@ -1,0 +1,1027 @@
+/*
+ * 姓名：郑雯迪 | 学号：24001010525 |
+ * 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 说明：个人简历页样式。Canvas 粒子背景 + 深色玻璃质感排版。
+ */
+
+.zheng-resume-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 82% -8%, rgba(164, 201, 143, 0.14), transparent 66%),
+    radial-gradient(720px 460px at 4% 22%, rgba(200, 169, 122, 0.08), transparent 70%),
+    #070f0b;
+  color: var(--zheng-ink);
+}
+
+.zheng-resume-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==================== 顶部导航 ==================== */
+
+.zheng-resume-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(18px, 4vw, 46px);
+  background: rgba(7, 15, 11, 0.72);
+  border-bottom: 1px solid rgba(164, 201, 143, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+.zheng-resume-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--zheng-font-serif);
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  color: var(--zheng-ink);
+}
+
+.zheng-resume-nav__seal {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #0b1c13;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+}
+
+.zheng-resume-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.zheng-resume-nav__link {
+  font-size: 0.76rem;
+  color: var(--zheng-ink-dim);
+  transition: color 0.2s ease;
+}
+
+.zheng-resume-nav__link:hover {
+  color: var(--zheng-accent-strong);
+}
+
+.zheng-resume-nav__print {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(216, 184, 119, 0.4);
+  background: rgba(216, 184, 119, 0.1);
+  color: #e3cfa6;
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zheng-resume-nav__print:hover {
+  background: rgba(216, 184, 119, 0.2);
+  border-color: rgba(216, 184, 119, 0.65);
+}
+
+/* ==================== 主体 ==================== */
+
+.zheng-resume {
+  position: relative;
+  z-index: 1;
+  width: min(1140px, 100% - 40px);
+  margin: 0 auto;
+  padding: 128px 0 40px;
+}
+
+.zheng-resume-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.7rem;
+  letter-spacing: 0.34em;
+  color: #d8b877;
+}
+
+.zheng-resume-eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, #d8b877, transparent);
+}
+
+.zheng-resume-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.72fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding-bottom: clamp(40px, 6vw, 76px);
+}
+
+.zheng-resume-name {
+  font-family: var(--zheng-font-serif);
+  font-size: clamp(3.2rem, 7vw, 5.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  background: linear-gradient(120deg, #f2f7ef 20%, #b9d5a9 62%, #d8b877 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zheng-resume-name span {
+  letter-spacing: 0.16em;
+}
+
+.zheng-resume-role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+  color: #cfe0cd;
+  letter-spacing: 0.04em;
+}
+
+.zheng-resume-role i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d8b877;
+  opacity: 0.8;
+}
+
+.zheng-resume-intro {
+  max-width: 560px;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  line-height: 2;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.zheng-resume-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(164, 201, 143, 0.14);
+  background: rgba(164, 201, 143, 0.05);
+  font-size: 0.73rem;
+  color: #c3d3c4;
+}
+
+.zheng-resume-contact b {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: rgba(216, 184, 119, 0.9);
+}
+
+.zheng-resume-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.zheng-resume-hero__tags span {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px dashed rgba(164, 201, 143, 0.24);
+  font-size: 0.68rem;
+  color: #a9c3aa;
+}
+
+.zheng-resume-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.zheng-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(164, 201, 143, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--zheng-ink);
+  font-size: 0.8rem;
+  transition: all 0.22s ease;
+}
+
+.zheng-resume-btn:hover {
+  border-color: rgba(164, 201, 143, 0.55);
+  transform: translateY(-2px);
+}
+
+.zheng-resume-btn--primary {
+  border: none;
+  color: #0b1c13;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+  box-shadow: 0 10px 26px rgba(127, 179, 163, 0.2);
+}
+
+/* 资料卡 */
+.zheng-resume-profile {
+  position: relative;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(216, 184, 119, 0.2);
+  background:
+    radial-gradient(300px 180px at 100% 0%, rgba(216, 184, 119, 0.12), transparent 70%),
+    rgba(12, 26, 18, 0.78);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.38);
+}
+
+.zheng-resume-profile::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 184, 119, 0.08);
+  pointer-events: none;
+}
+
+.zheng-resume-profile__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(164, 201, 143, 0.12);
+}
+
+.zheng-resume-profile__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  font-family: var(--zheng-font-serif);
+  font-size: 1.2rem;
+  color: #0b1c13;
+  background: linear-gradient(135deg, #e8d5ac, #c9a45c);
+}
+
+.zheng-resume-profile__top strong {
+  display: block;
+  font-family: var(--zheng-font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.zheng-resume-profile__top small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.66rem;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-profile__badge {
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(164, 201, 143, 0.35);
+  font-size: 0.62rem;
+  color: var(--zheng-accent-strong);
+  background: rgba(164, 201, 143, 0.08);
+}
+
+.zheng-resume-facts {
+  margin: 4px 0 0;
+}
+
+.zheng-resume-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(164, 201, 143, 0.1);
+}
+
+.zheng-resume-facts dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(152, 168, 154, 0.75);
+}
+
+.zheng-resume-facts dd {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #d6e3d5;
+  text-align: right;
+}
+
+.zheng-resume-facts em {
+  display: block;
+  font-style: normal;
+  font-size: 0.62rem;
+  color: rgba(216, 184, 119, 0.8);
+}
+
+.zheng-resume-profile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.zheng-resume-profile__stats div {
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: rgba(164, 201, 143, 0.06);
+  text-align: center;
+}
+
+.zheng-resume-profile__stats b {
+  display: block;
+  font-family: var(--zheng-font-serif);
+  font-size: 1.25rem;
+  color: #d8b877;
+}
+
+.zheng-resume-profile__stats span {
+  font-size: 0.6rem;
+  color: var(--zheng-ink-dim);
+}
+
+/* ==================== 布局 ==================== */
+
+.zheng-resume-layout {
+  display: grid;
+  grid-template-columns: 186px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+
+.zheng-resume-side {
+  position: sticky;
+  top: 92px;
+}
+
+.zheng-resume-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(164, 201, 143, 0.16);
+}
+
+.zheng-resume-toc__title {
+  margin-bottom: 10px;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: rgba(152, 168, 154, 0.55);
+}
+
+.zheng-resume-toc a {
+  position: relative;
+  padding: 7px 0 7px 12px;
+  font-size: 0.75rem;
+  color: rgba(152, 168, 154, 0.72);
+  transition: color 0.2s ease;
+}
+
+.zheng-resume-toc a::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(164, 201, 143, 0.35);
+  transform: translateY(-50%);
+  transition: all 0.2s ease;
+}
+
+.zheng-resume-toc a:hover,
+.zheng-resume-toc a.is-active {
+  color: var(--zheng-accent-strong);
+}
+
+.zheng-resume-toc a.is-active::before {
+  width: 3px;
+  height: 18px;
+  border-radius: 3px;
+  background: #d8b877;
+}
+
+.zheng-resume-sidecard {
+  margin-top: 26px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(164, 201, 143, 0.16);
+  background: rgba(12, 26, 18, 0.6);
+}
+
+.zheng-resume-sidecard__label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: rgba(152, 168, 154, 0.6);
+  margin-bottom: 7px;
+}
+
+.zheng-resume-sidecard strong {
+  font-family: var(--zheng-font-serif);
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+}
+
+.zheng-resume-sidecard p {
+  margin: 7px 0 12px;
+  font-size: 0.68rem;
+  line-height: 1.75;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-sidecard a {
+  font-size: 0.7rem;
+  color: #d8b877;
+}
+
+/* ==================== 章节 ==================== */
+
+.zheng-resume-section {
+  padding: 0 0 clamp(44px, 5vw, 64px);
+  scroll-margin-top: 90px;
+}
+
+.zheng-resume-section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(164, 201, 143, 0.12);
+}
+
+.zheng-resume-section__index {
+  font-family: var(--zheng-font-serif);
+  font-size: 0.78rem;
+  color: rgba(216, 184, 119, 0.8);
+  letter-spacing: 0.08em;
+}
+
+.zheng-resume-section__head h2 {
+  font-family: var(--zheng-font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.46rem);
+  letter-spacing: 0.12em;
+}
+
+/* 概述 */
+.zheng-resume-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.zheng-resume-overview article {
+  padding: 16px 18px;
+  border-radius: 13px;
+  border: 1px solid rgba(164, 201, 143, 0.12);
+  background: rgba(12, 26, 18, 0.55);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.zheng-resume-overview article:hover {
+  border-color: rgba(164, 201, 143, 0.32);
+  transform: translateY(-2px);
+}
+
+.zheng-resume-overview b {
+  display: inline-block;
+  margin-bottom: 7px;
+  font-size: 0.8rem;
+  color: #d8b877;
+  letter-spacing: 0.05em;
+}
+
+.zheng-resume-overview p {
+  font-size: 0.76rem;
+  line-height: 1.85;
+  color: var(--zheng-ink-dim);
+}
+
+/* 教育 */
+.zheng-resume-edu {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(164, 201, 143, 0.13);
+  background: rgba(12, 26, 18, 0.55);
+}
+
+.zheng-resume-edu__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.zheng-resume-edu__head h3 {
+  font-family: var(--zheng-font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+}
+
+.zheng-resume-edu__head p {
+  margin-top: 5px;
+  font-size: 0.74rem;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-edu__time {
+  font-size: 0.72rem;
+  color: rgba(216, 184, 119, 0.9);
+  white-space: nowrap;
+}
+
+.zheng-resume-edu__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 13px 0 16px;
+}
+
+.zheng-resume-edu__meta span {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(164, 201, 143, 0.08);
+  font-size: 0.68rem;
+  color: #b7ccb7;
+}
+
+.zheng-resume-label {
+  margin: 14px 0 8px;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: rgba(152, 168, 154, 0.7);
+}
+
+.zheng-resume-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.zheng-resume-chips span {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(164, 201, 143, 0.16);
+  background: rgba(164, 201, 143, 0.04);
+  font-size: 0.68rem;
+  color: #bfd2bf;
+}
+
+.zheng-resume-chips--tech span {
+  border-color: rgba(216, 184, 119, 0.18);
+  background: rgba(216, 184, 119, 0.05);
+  color: #dcc9a2;
+}
+
+.zheng-resume-plainlist {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.74rem;
+  line-height: 2;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-plainlist li::marker {
+  color: rgba(216, 184, 119, 0.75);
+}
+
+/* 技能 */
+.zheng-resume-skillgroups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zheng-resume-skillgroup {
+  padding: 15px 18px;
+  border-radius: 13px;
+  border: 1px solid rgba(164, 201, 143, 0.11);
+  background: rgba(12, 26, 18, 0.5);
+}
+
+.zheng-resume-skillgroup__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.zheng-resume-skillgroup__title h3 {
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+}
+
+.zheng-resume-skillgroup__title span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(164, 201, 143, 0.18);
+  font-size: 0.6rem;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-skillgroup__title span.is-strong {
+  border-color: rgba(164, 201, 143, 0.4);
+  color: var(--zheng-accent-strong);
+  background: rgba(164, 201, 143, 0.08);
+}
+
+.zheng-resume-skillnote {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  line-height: 1.9;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-skillnote b {
+  color: #d8b877;
+  font-weight: 500;
+}
+
+/* AI */
+.zheng-resume-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 13px;
+  border: 1px dashed rgba(216, 184, 119, 0.24);
+  background: rgba(216, 184, 119, 0.04);
+}
+
+.zheng-resume-flow span {
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: rgba(216, 184, 119, 0.09);
+  font-size: 0.7rem;
+  color: #e0cda6;
+  white-space: nowrap;
+}
+
+.zheng-resume-flow i {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: rgba(216, 184, 119, 0.5);
+}
+
+.zheng-resume-aipoints {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zheng-resume-aipoints li {
+  padding: 13px 16px 13px 18px;
+  border-left: 2px solid rgba(164, 201, 143, 0.3);
+  background: linear-gradient(90deg, rgba(164, 201, 143, 0.05), transparent 80%);
+  font-size: 0.75rem;
+  line-height: 1.85;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-aipoints b {
+  display: inline-block;
+  margin-right: 8px;
+  color: #cde0c6;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 项目 */
+.zheng-resume-project {
+  position: relative;
+  padding: 18px 20px 16px;
+  margin-bottom: 14px;
+  border-radius: 15px;
+  border: 1px solid rgba(164, 201, 143, 0.12);
+  background: rgba(12, 26, 18, 0.55);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zheng-resume-project:hover {
+  border-color: rgba(216, 184, 119, 0.3);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+}
+
+.zheng-resume-project__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.zheng-resume-project__head h3 {
+  font-family: var(--zheng-font-serif);
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+}
+
+.zheng-resume-project__head p {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  color: rgba(152, 168, 154, 0.8);
+}
+
+.zheng-resume-project__time {
+  font-size: 0.7rem;
+  color: rgba(216, 184, 119, 0.88);
+  white-space: nowrap;
+}
+
+.zheng-resume-project .zheng-resume-chips {
+  margin-bottom: 12px;
+}
+
+.zheng-resume-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zheng-resume-points li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.75rem;
+  line-height: 1.85;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 184, 119, 0.7);
+}
+
+.zheng-resume-other {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px dashed rgba(164, 201, 143, 0.18);
+  font-size: 0.72rem;
+  line-height: 1.85;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-resume-other b {
+  color: #cde0c6;
+}
+
+/* 实践 */
+.zheng-resume-practice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.zheng-resume-practice article {
+  padding: 15px 17px;
+  border-radius: 13px;
+  border: 1px solid rgba(164, 201, 143, 0.11);
+  background: rgba(12, 26, 18, 0.5);
+}
+
+.zheng-resume-practice__tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(216, 184, 119, 0.12);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: #dcc9a2;
+}
+
+.zheng-resume-practice h3 {
+  font-size: 0.82rem;
+  margin-bottom: 7px;
+  letter-spacing: 0.03em;
+}
+
+.zheng-resume-practice p {
+  font-size: 0.72rem;
+  line-height: 1.8;
+  color: var(--zheng-ink-dim);
+}
+
+/* 评价 */
+.zheng-resume-quote {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 20px 24px 20px 28px;
+  border-radius: 0 14px 14px 0;
+  border-left: 2px solid #d8b877;
+  background: linear-gradient(90deg, rgba(216, 184, 119, 0.08), rgba(216, 184, 119, 0.01));
+  font-size: 0.78rem;
+  line-height: 2;
+  color: #c9d8c8;
+}
+
+.zheng-resume-quote::before {
+  content: "“";
+  position: absolute;
+  left: 10px;
+  top: 2px;
+  font-family: var(--zheng-font-serif);
+  font-size: 2.2rem;
+  color: rgba(216, 184, 119, 0.28);
+}
+
+.zheng-resume-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.zheng-resume-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  border: 1px solid rgba(164, 201, 143, 0.16);
+  background: rgba(164, 201, 143, 0.04);
+  transition: all 0.2s ease;
+}
+
+.zheng-resume-links a:hover {
+  border-color: rgba(164, 201, 143, 0.42);
+  background: rgba(164, 201, 143, 0.09);
+  transform: translateY(-2px);
+}
+
+.zheng-resume-links span {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(152, 168, 154, 0.7);
+}
+
+.zheng-resume-links b {
+  font-size: 0.78rem;
+  color: #d8b877;
+  font-weight: 500;
+}
+
+/* 页脚 */
+.zheng-resume-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 0 8px;
+  border-top: 1px solid rgba(164, 201, 143, 0.12);
+  font-size: 0.68rem;
+  color: rgba(152, 168, 154, 0.55);
+}
+
+/* ==================== 入场动画 ==================== */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== 响应式 ==================== */
+
+@media (max-width: 980px) {
+  .zheng-resume {
+    width: calc(100% - 32px);
+    padding-top: 112px;
+  }
+
+  .zheng-resume-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng-resume-profile {
+    max-width: 460px;
+  }
+
+  .zheng-resume-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng-resume-side {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .zheng-resume-overview,
+  .zheng-resume-practice,
+  .zheng-resume-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng-resume-name {
+    letter-spacing: 0.04em;
+  }
+
+  .zheng-resume-nav__print {
+    display: none;
+  }
+
+  .zheng-resume-flow i {
+    display: none;
+  }
+}
+
+/* ==================== 打印 ==================== */
+
+@media print {
+  .zheng-resume-canvas,
+  .zheng-resume-nav,
+  .zheng-resume-side,
+  .zheng-resume-hero__actions,
+  .zheng-resume-footer {
+    display: none !important;
+  }
+
+  .zheng-resume-body {
+    background: #fff;
+    color: #1c2a20;
+  }
+
+  .zheng-resume {
+    width: 100%;
+    padding: 0;
+  }
+
+  .zheng-resume-layout {
+    display: block;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .zheng-resume-profile,
+  .zheng-resume-edu,
+  .zheng-resume-skillgroup,
+  .zheng-resume-project,
+  .zheng-resume-practice article,
+  .zheng-resume-overview article {
+    background: #fff;
+    border-color: #d8e0d6;
+    box-shadow: none;
+  }
+
+  .zheng-resume-section {
+    break-inside: avoid;
+    padding-bottom: 22px;
+  }
+}

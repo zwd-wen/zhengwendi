@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    姓名：郑雯迪 | 学号：24001010525 |
+    时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="郑雯迪 24001010525" />
+  <meta name="description" content="AI 新闻列表 · 数据来自 Supabase —— 郑雯迪 24001010525" />
+  <title>AI 新闻列表 · 茶韵千年</title>
+  <link rel="stylesheet" href="css/zheng_base.css" />
+  <link rel="stylesheet" href="css/zheng_ai_news.css" />
+</head>
+<body>
+  <div class="zheng-ai-toast-layer" id="zheng-ai-toast-layer" aria-live="polite"></div>
+
+  <header class="zheng-header">
+    <a class="zheng-brand" href="home.html">
+      <span class="zheng-brand__mark">茶</span>
+      <span class="zheng-brand__text">
+        <strong>茶韵千年</strong>
+        <small>中国传统茶文化展示</small>
+      </span>
+    </a>
+    <nav class="zheng-topnav" aria-label="站点快捷导航">
+      <a class="zheng-topnav__item" href="home.html">作品集</a>
+      <a class="zheng-topnav__item" href="resume.html">个人简历</a>
+      <a class="zheng-topnav__item is-active" href="ai_news.html">AI 新闻</a>
+      <a class="zheng-topnav__item" href="ai_chat.html">AI 聊天</a>
+      <a class="zheng-topnav__item" href="home.html#docs">功能文档</a>
+    </nav>
+  </header>
+
+  <div class="zheng-ai-page">
+    <main class="zheng-ai-main">
+      <!-- 横幅 -->
+      <section class="zheng-ai-hero">
+        <p class="zheng-ai-hero__eyebrow">Supabase · AI NEWSROOM</p>
+        <h1 class="zheng-ai-hero__title">AI 前沿<em>新闻列表</em></h1>
+        <p class="zheng-ai-hero__desc">
+          汇集大模型、智能体、具身智能、AI 芯片等领域的最新动态。数据由 Supabase 数据库直连读取，
+          支持关键字搜索、分类筛选、热度排序与分页浏览。
+        </p>
+        <div class="zheng-ai-hero__stats">
+          <span class="zheng-ai-chip">收录资讯 <b id="zheng-ai-stat-total">—</b></span>
+          <span class="zheng-ai-chip">覆盖分类 <b id="zheng-ai-stat-category">—</b></span>
+          <span class="zheng-ai-chip zheng-ai-chip--gold">最新更新 <b id="zheng-ai-stat-latest">—</b></span>
+        </div>
+      </section>
+
+      <!-- 筛选工具栏 -->
+      <section class="zheng-ai-toolbar" aria-label="新闻筛选">
+        <div class="zheng-ai-toolbar__filters">
+          <div class="zheng-ai-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="M16 16l4 4"></path>
+            </svg>
+            <input
+              type="text"
+              id="zheng-ai-keyword"
+              class="zheng-ai-input"
+              placeholder="搜索标题、摘要或作者"
+              maxlength="40"
+              autocomplete="off"
+            />
+          </div>
+          <select id="zheng-ai-category" class="zheng-ai-select" aria-label="按分类筛选">
+            <option value="">全部分类</option>
+          </select>
+          <select id="zheng-ai-sort" class="zheng-ai-select" aria-label="排序方式">
+            <option value="latest">最新发布</option>
+            <option value="hot">浏览量最高</option>
+          </select>
+        </div>
+        <div class="zheng-ai-toolbar__meta">
+          <span>共 <b id="zheng-ai-total">0</b> 篇资讯</span>
+          <button type="button" class="zheng-ai-reset" id="zheng-ai-reset">重置筛选</button>
+        </div>
+      </section>
+
+      <!-- 列表 -->
+      <section aria-label="AI 新闻列表">
+        <div class="zheng-ai-grid" id="zheng-ai-grid"></div>
+
+        <div class="zheng-ai-empty" id="zheng-ai-empty" hidden>
+          <span class="zheng-ai-empty__mark">AI</span>
+          <p class="zheng-ai-empty__title" id="zheng-ai-empty-title">暂无匹配的新闻</p>
+          <p class="zheng-ai-empty__desc" id="zheng-ai-empty-desc">试试更换关键字或重置筛选条件。</p>
+          <button type="button" class="zheng-ai-retry" id="zheng-ai-retry">重新加载</button>
+        </div>
+
+        <nav class="zheng-ai-pager" id="zheng-ai-pager" aria-label="新闻分页"></nav>
+      </section>
+    </main>
+
+    <footer class="zheng-footer">
+      <span>茶韵千年</span>
+      <span class="zheng-footer__dot">·</span>
+      <span>AI 新闻数据由 Supabase 提供</span>
+      <span class="zheng-footer__dot">·</span>
+      <span>郑雯迪 24001010525</span>
+    </footer>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div class="zheng-ai-modal" id="zheng-ai-modal" role="dialog" aria-modal="true" aria-labelledby="zheng-ai-modal-title">
+    <div class="zheng-ai-modal__dialog">
+      <div class="zheng-ai-modal__cover">
+        <img id="zheng-ai-modal-cover" src="" alt="新闻封面" />
+        <button type="button" class="zheng-ai-modal__close" id="zheng-ai-modal-close" aria-label="关闭详情">×</button>
+      </div>
+      <div class="zheng-ai-modal__body">
+        <span class="zheng-ai-modal__badge" id="zheng-ai-modal-category">分类</span>
+        <h2 class="zheng-ai-modal__title" id="zheng-ai-modal-title">新闻标题</h2>
+        <div class="zheng-ai-modal__meta">
+          <span id="zheng-ai-modal-source">来源</span>
+          <span id="zheng-ai-modal-author">作者</span>
+          <span id="zheng-ai-modal-date">发布时间</span>
+          <span id="zheng-ai-modal-views">浏览量</span>
+        </div>
+        <div class="zheng-ai-modal__content" id="zheng-ai-modal-content"></div>
+        <div class="zheng-ai-modal__tags" id="zheng-ai-modal-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 本地化的 supabase-js（下载自 npm 包 @supabase/supabase-js） -->
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/zheng_ai_news.js"></script>
+</body>
+</html>

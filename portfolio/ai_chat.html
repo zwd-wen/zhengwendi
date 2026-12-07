@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    姓名：郑雯迪 | 学号：24001010525 |
+    时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="郑雯迪 24001010525" />
+  <meta name="description" content="茶韵 AI 助手 · 基于 Supabase Edge Function 的聊天页面 —— 郑雯迪 24001010525" />
+  <title>AI 聊天 · 茶韵千年</title>
+  <link rel="stylesheet" href="css/zheng_base.css" />
+  <link rel="stylesheet" href="css/zheng_ai_chat.css" />
+</head>
+<body class="zheng-chat-body">
+  <div class="zheng-chat-toast-layer" id="zheng-chat-toast-layer" aria-live="polite"></div>
+
+  <header class="zheng-header">
+    <a class="zheng-brand" href="home.html">
+      <span class="zheng-brand__mark">茶</span>
+      <span class="zheng-brand__text">
+        <strong>茶韵千年</strong>
+        <small>中国传统茶文化展示</small>
+      </span>
+    </a>
+    <nav class="zheng-topnav" aria-label="站点快捷导航">
+      <a class="zheng-topnav__item" href="home.html">作品集</a>
+      <a class="zheng-topnav__item" href="resume.html">个人简历</a>
+      <a class="zheng-topnav__item" href="ai_news.html">AI 新闻</a>
+      <a class="zheng-topnav__item is-active" href="ai_chat.html">AI 聊天</a>
+      <a class="zheng-topnav__item" href="home.html#docs">功能文档</a>
+    </nav>
+  </header>
+
+  <div class="zheng-chat-shell">
+    <!-- 侧栏 -->
+    <aside class="zheng-chat-side">
+      <div class="zheng-chat-side__brand">
+        <span class="zheng-chat-side__seal">茶</span>
+        <span class="zheng-chat-side__name">
+          <strong>茶韵 AI 助手</strong>
+          <small>SUPABASE EDGE FUNCTION</small>
+        </span>
+      </div>
+
+      <button type="button" class="zheng-chat-new" id="zheng-chat-new">
+        <span aria-hidden="true">＋</span> 新建对话
+      </button>
+
+      <p class="zheng-chat-side__label">使用提示</p>
+      <div class="zheng-chat-side__tips">
+        <div class="zheng-chat-tip"><span>01</span>可以询问六大茶类、冲泡水温、茶器选择等茶文化问题。</div>
+        <div class="zheng-chat-tip"><span>02</span>也能聊技术、写作与生活常识，回答由服务端 LLM 生成。</div>
+        <div class="zheng-chat-tip"><span>03</span>消息会保存在 Supabase，刷新页面可继续当前会话。</div>
+      </div>
+
+      <div class="zheng-chat-side__spacer"></div>
+      <div class="zheng-chat-side__foot">
+        当前会话<br />
+        <b id="zheng-chat-session">—</b>
+      </div>
+    </aside>
+
+    <!-- 聊天面板 -->
+    <section class="zheng-chat-panel" aria-label="AI 聊天窗口">
+      <div class="zheng-chat-head">
+        <span class="zheng-chat-head__avatar">茶</span>
+        <div class="zheng-chat-head__info">
+          <strong>茶韵 AI 助手</strong>
+          <span class="zheng-chat-head__status">
+            <i class="zheng-chat-head__dot"></i>
+            由 Supabase Edge Function 安全代理
+          </span>
+        </div>
+        <div class="zheng-chat-head__actions">
+          <button type="button" class="zheng-chat-iconbtn" id="zheng-chat-new-mobile">新建对话</button>
+        </div>
+      </div>
+
+      <div class="zheng-chat-messages" id="zheng-chat-messages">
+        <div class="zheng-chat-welcome" id="zheng-chat-welcome">
+          <span class="zheng-chat-welcome__seal">茶</span>
+          <h1 class="zheng-chat-welcome__title">今天想聊点什么？</h1>
+          <p class="zheng-chat-welcome__desc">
+            我是茶韵 AI 助手，可以陪你聊茶、聊技术，也聊日常。试试下面的问题，或直接在下方输入。
+          </p>
+          <div class="zheng-chat-suggestions">
+            <button type="button" class="zheng-chat-suggestion" data-zheng-prompt="请用通俗的语言介绍中国六大茶类，并各举一个代表茶。">请用通俗的语言介绍中国六大茶类，并各举一个代表茶。</button>
+            <button type="button" class="zheng-chat-suggestion" data-zheng-prompt="冲泡绿茶、乌龙茶和普洱，水温与出汤时间分别有什么讲究？">冲泡绿茶、乌龙茶和普洱，水温与出汤时间分别有什么讲究？</button>
+            <button type="button" class="zheng-chat-suggestion" data-zheng-prompt="新手想入门喝茶，应该准备哪些基础茶具？">新手想入门喝茶，应该准备哪些基础茶具？</button>
+            <button type="button" class="zheng-chat-suggestion" data-zheng-prompt="用三句话介绍 Supabase Edge Function 的作用。">用三句话介绍 Supabase Edge Function 的作用。</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="zheng-chat-composer" id="zheng-chat-form" autocomplete="off">
+        <div class="zheng-chat-inputwrap" id="zheng-chat-inputwrap">
+          <textarea
+            id="zheng-chat-input"
+            class="zheng-chat-input"
+            rows="1"
+            maxlength="2000"
+            placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"
+            aria-label="聊天输入框"
+          ></textarea>
+          <button type="button" class="zheng-chat-mic" id="zheng-chat-mic" aria-label="语音输入" title="点击开始录音，再次点击结束">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M5 11a7 7 0 0 0 14 0"></path>
+              <path d="M12 18v3"></path>
+              <path d="M9 21h6"></path>
+            </svg>
+          </button>
+          <button type="submit" class="zheng-chat-send" id="zheng-chat-send" aria-label="发送消息" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12l16-8-6 8 6 8-16-8z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="zheng-chat-composer__foot">
+          <span id="zheng-chat-foot-tip">LLM 密钥仅保存在边缘函数环境变量中，不会下发到浏览器</span>
+          <span class="zheng-chat-recording" id="zheng-chat-recording" hidden>
+            <i></i>正在录音 <b id="zheng-chat-recording-time">00:00</b>，再次点击麦克风结束
+          </span>
+          <span class="zheng-chat-count" id="zheng-chat-count">0 / 2000</span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/zheng_ai_chat.js"></script>
+</body>
+</html>

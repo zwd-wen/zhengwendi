@@ -1,0 +1,773 @@
+/*
+ * 姓名：郑雯迪 | 学号：24001010525 |
+ * 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 说明：作品集首页 home.html 专用样式。
+ * 结构：粒子背景 / 首屏 / 简历重点推荐 / 在线作品 / 后台功能文档。
+ */
+
+.zheng-portal-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 560px at 84% -10%, rgba(164, 201, 143, 0.15), transparent 66%),
+    radial-gradient(760px 480px at 0% 26%, rgba(216, 184, 119, 0.08), transparent 70%),
+    #070f0b;
+  color: var(--zheng-ink);
+}
+
+#zheng-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==================== 顶部导航 ==================== */
+
+.zheng-portal-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px clamp(18px, 4vw, 46px);
+  background: rgba(7, 15, 11, 0.74);
+  border-bottom: 1px solid rgba(164, 201, 143, 0.1);
+  backdrop-filter: blur(15px);
+}
+
+.zheng-portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--zheng-font-serif);
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+}
+
+.zheng-portal-brand__seal {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  color: #0b1c13;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+}
+
+.zheng-portal-brand small {
+  display: block;
+  margin-top: 2px;
+  font-family: inherit;
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: rgba(152, 168, 154, 0.65);
+}
+
+.zheng-portal-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.76rem;
+}
+
+.zheng-portal-nav a {
+  position: relative;
+  color: var(--zheng-ink-dim);
+  transition: color 0.2s ease;
+}
+
+.zheng-portal-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background: #d8b877;
+  transition: width 0.22s ease;
+}
+
+.zheng-portal-nav a:hover {
+  color: var(--zheng-ink);
+}
+
+.zheng-portal-nav a:hover::after {
+  width: 100%;
+}
+
+.zheng-portal-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  height: 35px;
+  padding: 0 15px;
+  border-radius: 9px;
+  color: #0b1c13 !important;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+}
+
+.zheng-portal-nav__cta::after {
+  display: none;
+}
+
+/* ==================== 主体 ==================== */
+
+.zheng-portal {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100% - 40px);
+  margin: 0 auto;
+  padding: 132px 0 30px;
+}
+
+.zheng-portal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.67rem;
+  letter-spacing: 0.34em;
+  color: #d8b877;
+}
+
+.zheng-portal-eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, #d8b877, transparent);
+}
+
+/* 首屏 */
+.zheng-portal-hero {
+  min-height: calc(100vh - 240px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0 64px;
+}
+
+.zheng-portal-hero h1 {
+  margin: 18px 0 16px;
+  font-family: var(--zheng-font-serif);
+  font-size: clamp(2.9rem, 7.2vw, 5.6rem);
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+}
+
+.zheng-portal-hero h1 span {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(1.15rem, 2.7vw, 1.9rem);
+  letter-spacing: 0.14em;
+  background: linear-gradient(100deg, #b9d5a9 10%, #d8b877 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zheng-portal-lead {
+  max-width: 620px;
+  font-size: 0.88rem;
+  line-height: 2.05;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-portal-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(22px, 4vw, 46px);
+  margin-top: 30px;
+}
+
+.zheng-portal-stats div {
+  position: relative;
+  padding-right: clamp(22px, 4vw, 46px);
+}
+
+.zheng-portal-stats div:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: rgba(164, 201, 143, 0.14);
+}
+
+.zheng-portal-stats b {
+  display: block;
+  font-family: var(--zheng-font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  color: #d8b877;
+  line-height: 1;
+}
+
+.zheng-portal-stats span {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.67rem;
+  letter-spacing: 0.12em;
+  color: rgba(152, 168, 154, 0.72);
+}
+
+.zheng-portal-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 32px;
+}
+
+.zheng-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(164, 201, 143, 0.24);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.8rem;
+  color: var(--zheng-ink);
+  transition: all 0.22s ease;
+}
+
+.zheng-portal-btn:hover {
+  border-color: rgba(164, 201, 143, 0.55);
+  transform: translateY(-2px);
+}
+
+.zheng-portal-btn.is-primary {
+  border: none;
+  color: #0b1c13;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--zheng-accent-strong), var(--zheng-jade));
+  box-shadow: 0 12px 30px rgba(127, 179, 163, 0.22);
+}
+
+/* ==================== 简历重点推荐 ==================== */
+
+.zheng-portal-resume {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: clamp(26px, 4vw, 54px);
+  align-items: center;
+  padding: clamp(26px, 4vw, 44px);
+  margin: 10px 0 84px;
+  border-radius: 24px;
+  border: 1px solid rgba(216, 184, 119, 0.26);
+  background:
+    radial-gradient(620px 340px at 100% 0%, rgba(216, 184, 119, 0.13), transparent 70%),
+    linear-gradient(150deg, rgba(18, 36, 26, 0.9), rgba(8, 18, 12, 0.9));
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.zheng-portal-resume::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 17px;
+  border: 1px solid rgba(216, 184, 119, 0.08);
+  pointer-events: none;
+}
+
+.zheng-portal-resume__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(216, 184, 119, 0.35);
+  background: rgba(216, 184, 119, 0.08);
+  font-size: 0.61rem;
+  letter-spacing: 0.18em;
+  color: #e3cfa6;
+}
+
+.zheng-portal-resume h2 {
+  margin: 17px 0 10px;
+  font-family: var(--zheng-font-serif);
+  font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+}
+
+.zheng-portal-resume h2 em {
+  font-style: normal;
+  color: #d8b877;
+}
+
+.zheng-portal-resume__desc {
+  max-width: 520px;
+  font-size: 0.8rem;
+  line-height: 1.95;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-portal-resume__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 22px 0;
+}
+
+.zheng-portal-resume__facts div {
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(164, 201, 143, 0.12);
+  background: rgba(164, 201, 143, 0.04);
+}
+
+.zheng-portal-resume__facts b {
+  display: block;
+  font-family: var(--zheng-font-serif);
+  font-size: 0.96rem;
+  color: #d8b877;
+}
+
+.zheng-portal-resume__facts span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.63rem;
+  letter-spacing: 0.06em;
+  color: rgba(152, 168, 154, 0.78);
+}
+
+.zheng-portal-resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zheng-portal-resume__preview {
+  position: relative;
+  display: block;
+  border-radius: 15px;
+  border: 1px solid rgba(216, 184, 119, 0.3);
+  background: #0c1a12;
+  overflow: hidden;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.46);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.zheng-portal-resume__preview:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
+}
+
+.zheng-portal-resume__preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.94;
+}
+
+.zheng-portal-resume__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(7, 15, 11, 0.82);
+  border: 1px solid rgba(216, 184, 119, 0.45);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #e3cfa6;
+  backdrop-filter: blur(6px);
+}
+
+.zheng-portal-resume__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 15px 12px;
+  background: linear-gradient(180deg, transparent, rgba(5, 12, 8, 0.92));
+  font-size: 0.68rem;
+  color: #d9e6d6;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ==================== 区块标题 ==================== */
+
+.zheng-portal-section {
+  margin-bottom: 78px;
+}
+
+.zheng-portal-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(164, 201, 143, 0.12);
+}
+
+.zheng-portal-section__head p {
+  font-size: 0.64rem;
+  letter-spacing: 0.26em;
+  color: rgba(216, 184, 119, 0.85);
+  margin-bottom: 8px;
+}
+
+.zheng-portal-section__head h2 {
+  font-family: var(--zheng-font-serif);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  letter-spacing: 0.08em;
+}
+
+.zheng-portal-section__head span {
+  max-width: 440px;
+  font-size: 0.72rem;
+  line-height: 1.85;
+  color: rgba(152, 168, 154, 0.75);
+}
+
+/* 在线作品 */
+.zheng-portal-works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zheng-portal-work {
+  display: flex;
+  flex-direction: column;
+  border-radius: 17px;
+  border: 1px solid rgba(164, 201, 143, 0.13);
+  background: rgba(12, 26, 18, 0.6);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zheng-portal-work:hover {
+  border-color: rgba(164, 201, 143, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.34);
+}
+
+.zheng-portal-work__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.zheng-portal-work__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+
+.zheng-portal-work:hover .zheng-portal-work__media img {
+  transform: scale(1.035);
+}
+
+.zheng-portal-work__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(7, 15, 11, 0.8);
+  border: 1px solid rgba(164, 201, 143, 0.3);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--zheng-accent-strong);
+  backdrop-filter: blur(6px);
+}
+
+.zheng-portal-work__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+.zheng-portal-work__body h3 {
+  font-family: var(--zheng-font-serif);
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.zheng-portal-work__body p {
+  font-size: 0.74rem;
+  line-height: 1.85;
+  color: var(--zheng-ink-dim);
+}
+
+.zheng-portal-work__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.zheng-portal-work__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zheng-portal-work__tags span {
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(164, 201, 143, 0.16);
+  font-size: 0.61rem;
+  color: #b7ccb7;
+}
+
+.zheng-portal-work__arrow {
+  font-size: 0.78rem;
+  color: #d8b877;
+  white-space: nowrap;
+}
+
+/* 文档卡片 */
+.zheng-portal-docs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.zheng-portal-doc {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid rgba(164, 201, 143, 0.11);
+  background: rgba(12, 26, 18, 0.55);
+  overflow: hidden;
+  transition: border-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.zheng-portal-doc:hover {
+  border-color: rgba(216, 184, 119, 0.34);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+}
+
+.zheng-portal-doc__media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(164, 201, 143, 0.08);
+}
+
+.zheng-portal-doc__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  filter: saturate(0.92);
+  transition: transform 0.45s ease, filter 0.3s ease;
+}
+
+.zheng-portal-doc:hover .zheng-portal-doc__media img {
+  transform: scale(1.04);
+  filter: saturate(1.05);
+}
+
+.zheng-portal-doc__no {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(7, 15, 11, 0.8);
+  border: 1px solid rgba(164, 201, 143, 0.24);
+  font-family: var(--zheng-font-serif);
+  font-size: 0.6rem;
+  color: #d8b877;
+  backdrop-filter: blur(4px);
+}
+
+.zheng-portal-doc__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 13px 14px 14px;
+}
+
+.zheng-portal-doc__body h3 {
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.zheng-portal-doc__body p {
+  font-size: 0.68rem;
+  line-height: 1.75;
+  color: rgba(152, 168, 154, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.zheng-portal-doc__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 11px;
+}
+
+.zheng-portal-doc__tag {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(164, 201, 143, 0.08);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: #a9c3aa;
+}
+
+.zheng-portal-doc__more {
+  font-size: 0.64rem;
+  color: #d8b877;
+}
+
+/* 页脚 */
+.zheng-portal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 24px 0 10px;
+  border-top: 1px solid rgba(164, 201, 143, 0.1);
+  font-size: 0.66rem;
+  color: rgba(152, 168, 154, 0.55);
+}
+
+.zheng-portal-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.zheng-portal-footer__links a {
+  color: rgba(152, 168, 154, 0.7);
+  transition: color 0.2s ease;
+}
+
+.zheng-portal-footer__links a:hover {
+  color: var(--zheng-accent-strong);
+}
+
+/* ==================== 入场动画 ==================== */
+
+.zheng-portal-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zheng-portal-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== 响应式 ==================== */
+
+@media (max-width: 1000px) {
+  .zheng-portal-docs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zheng-portal-resume {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .zheng-portal-resume__preview {
+    max-width: 640px;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .zheng-portal {
+    width: calc(100% - 32px);
+    padding-top: 112px;
+  }
+
+  .zheng-portal-header {
+    padding: 11px 15px;
+  }
+
+  .zheng-portal-brand small {
+    display: none;
+  }
+
+  .zheng-portal-nav {
+    gap: 14px;
+  }
+
+  .zheng-portal-nav a:not(.zheng-portal-nav__cta) {
+    display: none;
+  }
+
+  .zheng-portal-hero {
+    min-height: auto;
+    padding: 28px 0 46px;
+  }
+
+  .zheng-portal-works {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng-portal-docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng-portal-resume {
+    margin-bottom: 62px;
+  }
+
+  .zheng-portal-section {
+    margin-bottom: 58px;
+  }
+
+  .zheng-portal-stats div {
+    padding-right: 22px;
+  }
+
+  .zheng-portal-stats div:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zheng-portal-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .zheng-portal-resume__preview,
+  .zheng-portal-work:hover,
+  .zheng-portal-doc:hover {
+    transform: none;
+  }
+}

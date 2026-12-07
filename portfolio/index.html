@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    姓名：郑雯迪 | 学号：24001010525 |
+    时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="郑雯迪 24001010525" />
+  <meta name="description" content="郑雯迪作品集首页：个人简历重点推荐、Supabase 在线作品与 13 份后台功能文档。" />
+  <title>郑雯迪 · 前端与 AI 应用作品集</title>
+  <link rel="stylesheet" href="css/zheng_base.css" />
+  <link rel="stylesheet" href="css/zheng_portal.css" />
+</head>
+<body class="zheng-portal-body">
+  <canvas id="zheng-bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="zheng-portal-header">
+    <a class="zheng-portal-brand" href="home.html">
+      <span class="zheng-portal-brand__seal">茶</span>
+      <span>茶韵千年<small>PORTFOLIO</small></span>
+    </a>
+    <nav class="zheng-portal-nav" aria-label="作品集导航">
+      <a href="#resume">个人简历</a>
+      <a href="#works">在线作品</a>
+      <a href="#docs">功能文档</a>
+      <a class="zheng-portal-nav__cta" href="resume.html">查看简历 →</a>
+    </nav>
+  </header>
+
+  <main class="zheng-portal">
+    <!-- 首屏 -->
+    <section class="zheng-portal-hero">
+      <p class="zheng-portal-eyebrow">PORTFOLIO · 2026 · 大连</p>
+      <h1>郑雯迪<span>前端开发 × AI 应用</span></h1>
+      <p class="zheng-portal-lead">
+        计算机科学与技术本科在读，能够独立完成从页面、接口到部署的完整实践。
+        这里收录我的个人简历、两个基于 Supabase 的在线作品，以及 13 个后台接口页面的功能说明。
+      </p>
+      <div class="zheng-portal-stats">
+        <div><b>03</b><span>在线作品</span></div>
+        <div><b>13</b><span>功能文档</span></div>
+        <div><b>2026</b><span>应届毕业</span></div>
+      </div>
+      <div class="zheng-portal-hero__actions">
+        <a class="zheng-portal-btn is-primary" href="resume.html">查看个人简历</a>
+        <a class="zheng-portal-btn" href="#docs">浏览后台文档</a>
+      </div>
+    </section>
+
+    <!-- 简历重点推荐 -->
+    <section class="zheng-portal-resume zheng-portal-reveal" id="resume">
+      <div>
+        <span class="zheng-portal-resume__label">RESUME / 重点推荐</span>
+        <h2>把学习与实践，<br />写成一份<em>完整的简历</em></h2>
+        <p class="zheng-portal-resume__desc">
+          包含教育背景、专业技能、AI 工具实践、三段项目经历与荣誉。
+          页面使用 Canvas 粒子背景与响应式排版，支持一键打印或导出 PDF。
+        </p>
+        <div class="zheng-portal-resume__facts">
+          <div><b>GPA 3.5</b><span>专业前 20%</span></div>
+          <div><b>9 个</b><span>前端页面</span></div>
+          <div><b>8 个</b><span>RESTful 接口</span></div>
+          <div><b>AI 工具</b><span>Trae / MCP / Codex</span></div>
+        </div>
+        <div class="zheng-portal-resume__actions">
+          <a class="zheng-portal-btn is-primary" href="resume.html">查看完整简历</a>
+          <a class="zheng-portal-btn" href="resume.html" target="_blank" rel="noopener">打印预览</a>
+        </div>
+      </div>
+
+      <a class="zheng-portal-resume__preview" href="resume.html" aria-label="打开郑雯迪的个人简历">
+        <img src="images/docs/resume_preview.jpg" alt="郑雯迪个人简历页面预览" loading="lazy" />
+        <span class="zheng-portal-resume__badge">2026 届</span>
+        <span class="zheng-portal-resume__caption">
+          <span>个人简历 · Canvas 粒子背景</span>
+          <span>点击查看 →</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- 在线作品 -->
+    <section class="zheng-portal-section zheng-portal-reveal" id="works">
+      <header class="zheng-portal-section__head">
+        <div>
+          <p>ONLINE WORKS</p>
+          <h2>基于 Supabase 的在线作品</h2>
+        </div>
+        <span>数据与模型调用均在云端完成，页面只保留公开的 anon key，敏感密钥不进入浏览器。</span>
+      </header>
+
+      <div class="zheng-portal-works">
+        <a class="zheng-portal-work" href="ai_news.html">
+          <div class="zheng-portal-work__media">
+            <img src="images/docs/ai_news.jpg" alt="AI 新闻列表页面截图" loading="lazy" />
+            <span class="zheng-portal-work__badge">SUPABASE · 直连数据库</span>
+          </div>
+          <div class="zheng-portal-work__body">
+            <h3>AI 新闻列表</h3>
+            <p>从 Supabase 数据表读取 20 条 AI 资讯，支持关键字搜索、分类筛选、热度排序与分页，详情以弹窗展示。</p>
+            <div class="zheng-portal-work__foot">
+              <div class="zheng-portal-work__tags">
+                <span>supabase-js</span><span>RLS 只读</span><span>搜索 / 分页</span>
+              </div>
+              <span class="zheng-portal-work__arrow">浏览页面 →</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="zheng-portal-work" href="ai_chat.html">
+          <div class="zheng-portal-work__media">
+            <img src="images/docs/ai_chat.jpg" alt="AI 聊天页面截图" loading="lazy" />
+            <span class="zheng-portal-work__badge">SUPABASE · EDGE FUNCTION</span>
+          </div>
+          <div class="zheng-portal-work__body">
+            <h3>AI 聊天</h3>
+            <p>通过 Edge Function 代理大模型，密钥仅存于服务端；支持多轮会话、历史消息恢复与语音转写输入。</p>
+            <div class="zheng-portal-work__foot">
+              <div class="zheng-portal-work__tags">
+                <span>Edge Function</span><span>LLM</span><span>语音转写</span>
+              </div>
+              <span class="zheng-portal-work__arrow">开始对话 →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 后台功能文档 -->
+    <section class="zheng-portal-section zheng-portal-reveal" id="docs">
+      <header class="zheng-portal-section__head">
+        <div>
+          <p>BACKEND DOCS</p>
+          <h2>后台功能文档</h2>
+        </div>
+        <span>13 个使用 Node.js 接口的页面说明，包含真实截图、功能点与接口调用，不在此处直接暴露功能页面。</span>
+      </header>
+      <div class="zheng-portal-docs" id="zheng-docs-grid"></div>
+    </section>
+
+    <footer class="zheng-portal-footer">
+      <span>郑雯迪 · 24001010525 · 2026 届</span>
+      <div class="zheng-portal-footer__links">
+        <a href="resume.html">个人简历</a>
+        <a href="ai_news.html">AI 新闻</a>
+        <a href="ai_chat.html">AI 聊天</a>
+        <a href="#docs">功能文档</a>
+        <a href="index.html">旧版导航</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/zheng_canvas_bg.js"></script>
+  <script src="js/zheng_docs_data.js"></script>
+  <script src="js/zheng_portal.js"></script>
+</body>
+</html>
